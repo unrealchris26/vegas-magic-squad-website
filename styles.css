@@ -1098,7 +1098,11 @@ html.is-modal-open{overflow:hidden}
   /* A centred window, not full bleed: shows ~5 logos at desktop and loops the
      rest through, so it reads as a curated set rather than a banner. */
   max-width:min(860px,100%);
-  margin:clamp(38px,5.5vw,64px) auto 0;
+  /* overflow:hidden below would slice the top and bottom off a logo as it
+     scales up on hover, so the window has room above and below the row. The
+     margins take the same 10px back, so nothing around it moves. */
+  padding-block:10px;
+  margin:calc(clamp(38px,5.5vw,64px) - 10px) auto -10px;
   overflow:hidden;
   /* Fade the ends so logos dissolve instead of being chopped. A narrow window
      needs a wider fade than a full-bleed one — a hard edge shows more. */
@@ -1858,114 +1862,102 @@ html.is-modal-open{overflow:hidden}
 
 /* ==========================================================================
    Services : "What we get booked for"
-   Built to the supplied comps (Services section, desktop@1x and mobile@1x),
-   measured off them: a 1200px measure, a two-up card grid with a 32px gap,
-   300px photo bays (220px on phones), a closing call-out box. Gold and the
-   type faces are the site's own tokens; the card surfaces, lines and text
-   greys are the comp's, scoped to this section as --svc-* so nothing else on
-   the page moves.
+   After the layout of a mentalist's event site the client supplied as a
+   reference (2026-11-04): a diagonal gold ticker of event types, a centred
+   head (light + bold caps, a tracked subline, an emblem between two rules),
+   then four rows that swap sides, photo on one side and on the other the
+   heading, the format, the copy, gold check boxes and a gold button. The
+   ground (#090d12) is the client's; grain and the light from above come from
+   the shared decoration layer.
    ========================================================================== */
 .services{
-  /* card tones are lighter steps of the section ground #090d12 (hue 213, sat 33%) */
-  --svc-card:#0e151d;      /* card body, call-out box */
-  --svc-bay:#141c27;       /* photo bay behind the image */
-  --svc-line:#1a2635;      /* call-out border, rules inside each card */
-  --svc-pill:#202f41;      /* chip and tag outlines */
-  --svc-card-edge:rgba(138,109,44,.55); /* card border: --gold-deep, the card button's colour, held back */
-  --svc-cream:#f2e6c8;     /* headings */
-  --svc-tx:#c3c9d5;        /* card copy */
-  --svc-tx-hi:#dfe2e8;     /* ticks, chip and tag labels */
-  --svc-lede:#b7becc;      /* the intro under the heading, the call-out copy */
   --svc-gutter:clamp(16px,4vw,40px);
-  padding-block:clamp(60px,5vw + 40px,112px) clamp(64px,5.3vw + 43px,120px);
+  padding-block:clamp(54px,5.4vw,80px) clamp(64px,5.3vw + 43px,120px);
 }
-.services > .wrap{max-width:calc(1200px + var(--svc-gutter) * 2); padding-inline:var(--svc-gutter)}
+.services > .wrap{max-width:calc(1080px + var(--svc-gutter) * 2); padding-inline:var(--svc-gutter)}
+
+/* ---- the ticker: one gold band laid across the top on the trim's slope,
+   wider than the section so its ends run off both edges (.services clips) ---- */
+.svc-ticker{
+  position:relative; z-index:1;
+  margin:0 -6% clamp(64px,7.5vw,110px);
+  transform:rotate(-2.2deg);
+  background:var(--gold); color:var(--gold-ink);
+  border-block:1px solid var(--gold-hi);
+  overflow:hidden;
+}
+.svc-ticker__track{display:flex; width:max-content; animation:svc-ticker 44s linear infinite}
+.svc-ticker:hover .svc-ticker__track{animation-play-state:paused}
+@keyframes svc-ticker{to{transform:translateX(-50%)}}
+.svc-ticker__set{display:flex; align-items:center; flex:none; list-style:none; margin:0; padding:0}
+.svc-ticker__set li{
+  display:flex; align-items:center; gap:clamp(26px,3vw,48px); padding-right:clamp(26px,3vw,48px);
+  padding-block:clamp(15px,1.6vw,24px);
+  font-family:var(--disp); font-weight:700; font-size:clamp(19px,1.1vw + 13px,30px); line-height:1;
+  letter-spacing:.16em; text-transform:uppercase; white-space:nowrap;
+}
+/* a small diamond between event types, the fleuron's mark in gold-ink */
+.svc-ticker__set li::before{content:""; width:clamp(8px,.7vw,11px); height:clamp(8px,.7vw,11px); flex:none; background:currentColor; rotate:45deg}
 
 /* ---- head ---- */
-.svc-head{margin-bottom:clamp(44px,2vw + 36px,64px)}
-.svc-head .eyebrow{font-family:var(--disp); font-size:clamp(12px,.2vw + 11px,13px); font-weight:700; letter-spacing:.32em; margin-bottom:clamp(18px,1.4vw + 12px,26px)}
-.svc-head .eyebrow::after{width:clamp(34px,1.4vw + 28px,48px); background:var(--gold)}
+.svc-head{text-align:center; margin-bottom:clamp(44px,5vw,68px)}
 .svc-head__h{
-  font-family:var(--disp); font-weight:700; text-transform:uppercase;
-  color:var(--svc-cream);
-  font-size:clamp(44px,3.52vw + 30.3px,81px); line-height:.97; letter-spacing:0;
-  max-width:17ch;
+  margin-inline:auto;
+  font-family:var(--disp); font-weight:700; text-transform:uppercase; color:#fff;
+  font-size:clamp(32px,2.6vw + 14px,56px); line-height:1.04; letter-spacing:.01em;
+  text-wrap:balance;
 }
-.svc-head__lede{
-  margin-top:clamp(18px,1vw + 14px,28px);
-  max-width:620px;
-  font-size:clamp(16px,.2vw + 15.2px,18px); line-height:1.7; color:var(--svc-lede);
+.svc-head__h strong{font-weight:700; color:var(--gold-hi)}
+.svc-head__sub{
+  margin-top:clamp(12px,1.2vw,18px);
+  font-family:var(--disp); font-weight:600; text-transform:uppercase; color:var(--night-tx);
+  font-size:clamp(13px,.5vw + 10px,17px); letter-spacing:.3em; text-indent:.3em;
 }
+.svc-rule{
+  display:flex; align-items:center; gap:16px; max-width:680px;
+  margin:clamp(24px,2.6vw,34px) auto 0; color:var(--gold);
+}
+.svc-rule::before,
+.svc-rule::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(200,168,80,0), rgba(200,168,80,.45))}
+.svc-rule::after{background:linear-gradient(90deg, rgba(200,168,80,.45), rgba(200,168,80,0))}
+.svc-rule svg{width:30px; height:30px; flex:none}
 
-/* chips: jump links to the four cards. They wrap on a wide screen; on a
-   phone they become one row that scrolls inside itself, bleeding to the
-   screen edge, so the page itself never scrolls sideways. */
-.svc-chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(28px,.6vw + 26px,34px)}
-.svc-chip{
-  display:inline-flex; align-items:center; gap:9px; flex:none;
-  min-height:46px; padding:0 19px;
-  border:1px solid var(--svc-pill); border-radius:999px;
-  font-size:14px; font-weight:600; line-height:1; color:var(--svc-tx-hi); text-decoration:none;
-  transition:border-color .22s var(--ease), color .22s var(--ease), background .22s var(--ease);
-}
-.svc-chip__n{font-size:11px; font-weight:700; color:var(--gold)}
-.svc-chip:hover{border-color:var(--gold-deep); color:#fff; background:rgba(200,168,80,.06)}
-.svc-chip:focus-visible{outline-offset:2px; border-radius:999px}
-
-/* ---- the cards ---- */
-.svc-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px}
+/* ---- the rows ---- */
+.svc-list{display:grid; gap:clamp(52px,6vw,84px)}
 .svc{
-  display:flex; flex-direction:column;
-  background:var(--svc-card); border:1px solid var(--svc-card-edge); border-radius:4px;
-  overflow:hidden; scroll-margin-top:96px;
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(32px,4.4vw,60px); align-items:center;
+  scroll-margin-top:96px;
 }
-.svc__fig{position:relative; margin:0; height:300px; background:var(--svc-bay); border-bottom:1px solid var(--svc-line); overflow:hidden}
+.svc:nth-child(even) .svc__fig{order:2}
+.svc__fig{
+  margin:0; aspect-ratio:11/10; overflow:hidden;
+  background:var(--night-3); border:1px solid rgba(200,168,80,.28);
+}
 .svc__fig img{
   width:100%; height:100%; object-fit:cover;
-  filter:saturate(.9) brightness(.92);
+  filter:saturate(.94) contrast(1.03);
   transition:transform .9s var(--ease), filter .5s var(--ease);
 }
-.svc:hover .svc__fig img{transform:scale(1.03); filter:saturate(1) brightness(1)}
-.svc__tag{
-  position:absolute; top:20px; left:20px;
-  display:inline-flex; align-items:center; min-height:32px; padding:0 12px;
-  background:rgba(9,13,18,.88); border:1px solid var(--svc-pill); border-radius:999px;
-  font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--svc-tx-hi);
-}
+.svc:hover .svc__fig img{transform:scale(1.03); filter:saturate(1) contrast(1.03)}
 
-.svc__body{display:flex; flex-direction:column; flex:1; padding:32px 36px 40px}
 .svc__h{
-  display:flex; align-items:baseline; gap:12px;
-  font-family:var(--disp); font-weight:700; text-transform:uppercase; color:var(--svc-cream);
-  font-size:clamp(25px,.2vw + 24px,27px); line-height:1.13; letter-spacing:0;
+  font-family:var(--disp); font-weight:700; text-transform:uppercase; color:var(--night-tx);
+  font-size:clamp(22px,.9vw + 14px,28px); line-height:1.14; letter-spacing:.01em;
+  text-wrap:balance;
 }
-.svc__n{font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--gold); flex:none}
-.svc__p{margin-top:18px; font-size:16px; line-height:1.72; color:var(--svc-tx)}
+.svc__p{margin-top:16px; font-size:15.5px; line-height:1.68; color:#fff; text-wrap:pretty}
 .svc__narrow{display:none}
-
-.svc__ticks{display:grid; gap:12px; margin-top:22px; padding-top:22px; border-top:1px solid var(--svc-line)}
-.svc__ticks li{position:relative; padding-left:24px; font-size:14px; line-height:1.55; color:var(--svc-tx-hi)}
+.svc__ticks{list-style:none; display:grid; gap:11px; margin:20px 0 0; padding:0}
+.svc__ticks li{position:relative; padding-left:30px; font-size:14.5px; line-height:1.5; color:#fff}
+/* a gold ring with a swooping check breaking out of it at the top right,
+   after the client's supplied icon; bronze to pale gold to bronze, the
+   same ramp as the card frames */
 .svc__ticks li::before{
-  content:""; position:absolute; left:0; top:.32em; width:13px; height:13px;
-  background:var(--gold);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.6 3.4L13.5 4.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5l3.6 3.4L13.5 4.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  content:""; position:absolute; left:0; top:.05em; width:21px; height:20px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='96' viewBox='0 0 100 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23a7780f'/%3E%3Cstop offset='.55' stop-color='%23f7da7c'/%3E%3Cstop offset='1' stop-color='%23a7780f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M80.6 33.6A39 39 0 1 1 61.1 15.7' fill='none' stroke='url(%23g)' stroke-width='8'/%3E%3Cpath d='M17 44.5Q14.5 40.5 19 37.5L25.5 33.6Q29.5 31.8 32.4 35L43.2 48.6Q61 21.5 99 8.5Q71 25 49.2 75.5Q46.2 81.5 41.8 76.4Q31.5 59 17 44.5Z' fill='url(%23g)'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-
-/* Each card's "Book a quick call": a solid button pinned to the card's foot
-   (margin-top:auto), so the two cards in a row line up. Natural width on a
-   wide screen, full width on a phone. Same #booking target as the call-out.
-   The ticks' margin-bottom is the least space it ever sits below them. */
-.svc__ticks{margin-bottom:36px}
-.svc__book{
-  display:inline-flex; align-items:center; justify-content:center; gap:12px; align-self:flex-start;
-  margin-top:auto; min-height:52px; padding:0 28px;
-  background:#8a6d2c; color:#fffdf7; border-radius:4px;
-  font-family:var(--disp); font-size:14px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
-  line-height:1; text-decoration:none; white-space:nowrap;
-  transition:background .22s var(--ease);
-}
-.svc__book:hover{background:#9e7f36}
+.svc__book{margin-top:28px}
 .svc__book::after,
 .svc-cta__btn::after{
   content:""; width:13px; height:13px; flex:none; background:currentColor;
@@ -1976,48 +1968,110 @@ html.is-modal-open{overflow:hidden}
 .svc__book:hover::after,
 .svc-cta__btn:hover::after{transform:translateX(3px)}
 
-/* ---- the call-out ---- */
-.svc-cta{
-  display:flex; align-items:center; justify-content:space-between; gap:32px;
-  margin-top:64px; padding:clamp(20px,2.7vw + 9px,48px);
-  background:var(--svc-card); border:1px solid var(--svc-line); border-radius:4px;
+/* ---- the panel row (#svc-corporate): one framed card, copy on the left and
+   the photo filling the right half. The frame follows the client's frame.png:
+   a bronze line that brightens to pale gold mid-edge, corners scooped inward,
+   a dot in each scoop. Drawn as SVG and sliced with border-image, so the
+   corners keep their shape at any card size; it sits on an overlay so it
+   reads over the photo as well as the copy.
+   The fill and the photo are trimmed to the inside of the line, scoops and
+   all, so nothing shows past it. The frame SVG is 96 units with 24-unit
+   slices drawn --fw wide, so one unit is --fw/24: the line runs 2.5 units in
+   and 3 units thick (inner edge 4 units in), and each scoop is a circle of
+   radius 11.5 centred 2.5 units in from the corner (13 to its outer edge). ---- */
+.svc--panel{
+  --fw:clamp(30px,3.4vw,44px);
+  --fi:calc(var(--fw) * 4 / 24);
+  --fc:calc(var(--fw) * 2.5 / 24);
+  --fr:calc(var(--fw) * 13 / 24);
+  --scoop-tl:radial-gradient(circle at var(--fc) var(--fc), transparent var(--fr), #000 calc(var(--fr) + .5px)) top left / 51% 51% no-repeat;
+  --scoop-tr:radial-gradient(circle at calc(100% - var(--fc)) var(--fc), transparent var(--fr), #000 calc(var(--fr) + .5px)) top right / 51% 51% no-repeat;
+  --scoop-bl:radial-gradient(circle at var(--fc) calc(100% - var(--fc)), transparent var(--fr), #000 calc(var(--fr) + .5px)) bottom left / 51% 51% no-repeat;
+  --scoop-br:radial-gradient(circle at calc(100% - var(--fc)) calc(100% - var(--fc)), transparent var(--fr), #000 calc(var(--fr) + .5px)) bottom right / 51% 51% no-repeat;
+  --solid:linear-gradient(#000 0 0);
+  position:relative;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:0; align-items:stretch;
 }
-.svc-cta__h{
-  font-family:var(--disp); font-weight:700; text-transform:uppercase; color:var(--svc-cream);
-  font-size:clamp(26px,.57vw + 23.8px,32px); line-height:1.08; letter-spacing:0;
+/* the card's fill, cut to the frame's inner edge */
+.svc--panel::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:var(--night-2);
+  clip-path:inset(var(--fi));
+  -webkit-mask:var(--scoop-tl), var(--scoop-tr), var(--scoop-bl), var(--scoop-br);
+          mask:var(--scoop-tl), var(--scoop-tr), var(--scoop-bl), var(--scoop-br);
 }
-.svc-cta__p{margin-top:14px; max-width:560px; font-size:16px; line-height:1.7; color:var(--svc-lede)}
-.svc-cta .svc-cta__btn{
-  flex:none; min-height:56px; padding:0 36px; border-radius:3px;
-  font-family:var(--disp); font-size:14px; letter-spacing:.24em; gap:14px;
+.svc--panel .svc__body{position:relative; z-index:1}
+.svc--panel::after{
+  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  border-style:solid; border-width:0;
+  border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%2393602a'/%3E%3Cstop offset='.5' stop-color='%23f4e38a'/%3E%3Cstop offset='1' stop-color='%2393602a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M14 2.5H82A11.5 11.5 0 0 0 93.5 14V82A11.5 11.5 0 0 0 82 93.5H14A11.5 11.5 0 0 0 2.5 82V14A11.5 11.5 0 0 0 14 2.5Z' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Cg fill='%239a672c'%3E%3Ccircle cx='5.5' cy='5.5' r='2.4'/%3E%3Ccircle cx='90.5' cy='5.5' r='2.4'/%3E%3Ccircle cx='5.5' cy='90.5' r='2.4'/%3E%3Ccircle cx='90.5' cy='90.5' r='2.4'/%3E%3C/g%3E%3C/svg%3E") 24 / var(--fw) stretch;
+}
+.svc--panel .svc__fig{
+  order:2; aspect-ratio:auto; min-height:clamp(340px,30vw,440px);
+  position:relative; z-index:1; border:0; background:none;
+  /* the photo is the card's right half: its right edge and right-hand
+     corners are the card's, its left edge meets the copy */
+  clip-path:inset(var(--fi) var(--fi) var(--fi) 0);
+  -webkit-mask:var(--solid) left / 51% 100% no-repeat, var(--scoop-tr), var(--scoop-br);
+          mask:var(--solid) left / 51% 100% no-repeat, var(--scoop-tr), var(--scoop-br);
+}
+.svc--panel .svc__fig img{position:absolute; inset:0}
+/* every other card mirrors: photo on the left, so its left-hand corners are
+   the card's and its right edge meets the copy */
+.svc--panel:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+.svc--panel:nth-child(even) .svc__fig{
+  order:0;
+  clip-path:inset(var(--fi) 0 var(--fi) var(--fi));
+  -webkit-mask:var(--solid) right / 51% 100% no-repeat, var(--scoop-tl), var(--scoop-bl);
+          mask:var(--solid) right / 51% 100% no-repeat, var(--scoop-tl), var(--scoop-bl);
+}
+.svc--panel .svc__body{padding:clamp(28px,3.4vw,48px)}
+.svc--panel .svc__h{color:var(--gold-hi)}
+.svc__sub{
+  margin-top:8px;
+  font-family:var(--text); font-size:15px; font-weight:700; letter-spacing:.02em; color:#fff;
 }
 
-/* ---- phones ---- */
+/* ---- the close ---- */
+.svc-fleuron{margin-top:clamp(56px,6vw,80px)}
+.svc-cta{display:flex; align-items:center; justify-content:space-between; gap:32px; margin-top:clamp(28px,3vw,40px)}
+.svc-cta__h{
+  font-family:var(--disp); font-weight:700; text-transform:uppercase; color:var(--gold-hi);
+  font-size:clamp(24px,.57vw + 21.8px,30px); line-height:1.05; letter-spacing:0;
+}
+.svc-cta__p{margin-top:10px; max-width:54ch; font-size:16px; line-height:1.65; color:var(--night-tx2)}
+.svc-cta__btn{flex:none}
+
+/* ---- tablets and phones: one column, photo above its copy ---- */
+@media (max-width:860px){
+  .svc{grid-template-columns:minmax(0,1fr); gap:24px}
+  .svc:nth-child(even) .svc__fig{order:0}
+  .svc__fig{aspect-ratio:16/10}
+  .svc__body{max-width:62ch}
+  /* stacked, the photo is the card's top: top edge and both top corners */
+  .svc--panel:nth-child(even){grid-template-columns:minmax(0,1fr)}
+  .svc--panel .svc__fig,
+  .svc--panel:nth-child(even) .svc__fig{
+    order:0; aspect-ratio:16/10; min-height:0;
+    clip-path:inset(var(--fi) var(--fi) 0 var(--fi));
+    -webkit-mask:var(--scoop-tl), var(--scoop-tr), var(--solid) bottom / 100% 51% no-repeat;
+            mask:var(--scoop-tl), var(--scoop-tr), var(--solid) bottom / 100% 51% no-repeat;
+  }
+  .svc--panel .svc__body{max-width:none}
+}
 @media (max-width:760px){
   .svc__wide{display:none}
   .svc__narrow{display:block}
-
-  .svc-chips{
-    flex-wrap:nowrap; overflow-x:auto; overscroll-behavior-x:contain;
-    margin-inline:calc(var(--svc-gutter) * -1); padding-inline:var(--svc-gutter);
-    scroll-padding-inline:var(--svc-gutter); scrollbar-width:none;
-  }
-  .svc-chips::-webkit-scrollbar{display:none}
-
-  .svc-grid{grid-template-columns:minmax(0,1fr); gap:24px}
-  .svc__fig{height:220px}
-  .svc__tag{top:14px; left:14px}
-  .svc__body{padding:22px 20px 20px}
-  .svc__h{flex-direction:column; align-items:flex-start; gap:10px; line-height:1.08}
-  .svc__p{margin-top:16px; line-height:1.62}
-  .svc__ticks{gap:10px; margin-top:20px; padding-top:20px}
-  .svc__ticks li{padding-left:28px; font-size:15px; line-height:1.5}
-  .svc__ticks{margin-bottom:22px}
-  .svc__book{align-self:stretch}
-
-  .svc-cta{flex-direction:column; align-items:stretch; gap:20px; margin-top:44px}
-  .svc-cta__p{margin-top:12px}
-  .svc-cta .svc-cta__btn{width:100%}
+  .svc-ticker{transform:rotate(-3deg); margin-bottom:56px}
+  .svc__fig{aspect-ratio:4/3}
+  .svc__book{display:flex; width:100%}
+  .svc-cta{flex-direction:column; align-items:stretch; gap:20px}
+  .svc-cta__btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .svc-ticker__track{animation:none}
+  .svc__fig img{transition:none}
+  .svc:hover .svc__fig img{transform:none}
 }
 
 /* ==========================================================================
@@ -2599,11 +2653,20 @@ html.is-modal-open{overflow:hidden}
 
 /* --------------------------------------------------------------------------
    The tones, applied
-   Order down the page: form A, brands cream, services B, gallery A,
+   Order down the page: form A, services (own ground), brands cream, gallery A,
    performers C, testimonials B, final call A, footer darkest.
    -------------------------------------------------------------------------- */
 /* .callform has its own ground, #0c0d13 - see the BOOKING block */
 .services{background:#090d12}   /* its own ground, set by the client; the tone rotation skips it */
+/* No seam with the booking section above: Services starts on the booking
+   ground (#0c0d13) and eases into its own over the first ~240px, and its
+   grain fades in over the same run rather than switching on at the edge.
+   It has no light-from-above glow; the gold ticker marks the start instead. */
+.services{background:linear-gradient(180deg, #0c0d13 0, #090d12 clamp(160px,18vw,260px)) #090d12}
+.services > .deco{
+  -webkit-mask:linear-gradient(180deg, transparent 0, #000 clamp(160px,18vw,260px));
+          mask:linear-gradient(180deg, transparent 0, #000 clamp(160px,18vw,260px));
+}
 .gallery{background:var(--tone-a)}
 .quotes{background:var(--tone-b)}
 .finalcall{background:var(--tone-a)}

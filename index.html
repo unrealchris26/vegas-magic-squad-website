@@ -435,6 +435,127 @@
   </div>
 </section>
 
+
+<!-- ============ SERVICES : WHAT THE SQUAD IS BOOKED FOR ============ -->
+<!--
+  A diagonal gold ticker of the kinds of evening we play, then a centred head
+  and four alternating rows: photo on one side; heading, format, copy, gold
+  check list and a button on the other. Phones get the shorter copy: where a
+  paragraph differs, both versions are here and styles.css shows one
+  (.svc__wide / .svc__narrow). Every button lands on #booking, per the
+  one-conversion rule. Nothing here states a price, a client or a headcount.
+-->
+<section class="sec sec--night services" id="services" aria-labelledby="services-h">
+  <span class="deco deco--grain" aria-hidden="true"></span>
+
+  <!-- Decorative: every event type here is already named in the copy below.
+       The second list is an exact duplicate so the -50% loop has no seam. -->
+  <div class="svc-ticker" aria-hidden="true">
+    <div class="svc-ticker__track">
+      <ul class="svc-ticker__set"><li>Corporate parties</li><li>Drinks receptions</li><li>Stage &amp; parlour sets</li><li>Wedding receptions</li><li>Milestone birthdays</li><li>Private parties</li><li>Trade shows</li><li>Conference receptions</li></ul>
+      <ul class="svc-ticker__set"><li>Corporate parties</li><li>Drinks receptions</li><li>Stage &amp; parlour sets</li><li>Wedding receptions</li><li>Milestone birthdays</li><li>Private parties</li><li>Trade shows</li><li>Conference receptions</li></ul>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <header class="svc-head">
+      <h2 class="svc-head__h" id="services-h">Las Vegas event <strong>magic services</strong></h2>
+      <p class="svc-head__sub">What we get booked for</p>
+      <div class="svc-rule" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M16 7.5c-1.6 2.6-6.5 5.6-6.5 9.2 0 2.2 1.7 3.6 3.6 3.6 1.1 0 2-.5 2.5-1.2-.2 1.9-.9 3.3-2.1 4.4h5c-1.2-1.1-1.9-2.5-2.1-4.4.5.7 1.4 1.2 2.5 1.2 1.9 0 3.6-1.4 3.6-3.6 0-3.6-4.9-6.6-6.5-9.2Z" fill="currentColor"/></svg>
+      </div>
+    </header>
+
+    <div class="svc-list">
+
+      <article class="svc svc--panel" id="svc-corporate" aria-labelledby="svc-corporate-h">
+        <figure class="svc__fig">
+          <img src="images/site/corporate-reception.webp" width="1078" height="745" style="object-position:50% 45%" alt="A magician showing a card to a laughing group at a corporate drinks reception, glasses still in hand" loading="lazy" decoding="async">
+        </figure>
+        <div class="svc__body">
+          <h3 class="svc__h" id="svc-corporate-h">Corporate parties &amp; receptions</h3>
+          <p class="svc__sub">Drinks hour &amp; dinner</p>
+          <p class="svc__p svc__wide">Your guests are already mid-conversation. We don&rsquo;t interrupt it. We come to the tables through the drinks hour and dinner, a few people at a time, and leave each group with something to talk about. Your run sheet stays exactly as you wrote it.</p>
+          <p class="svc__p svc__narrow">Your guests are already mid-conversation. We don&rsquo;t interrupt it. We come to the tables through drinks and dinner, a few people at a time, and leave each group with something to talk about.</p>
+          <ul class="svc__ticks">
+            <li>We come to your guests, so the evening never pauses</li>
+            <li>No stage, no seating plan, no running order to rearrange</li>
+            <li>Book one of us, or all three for the same night</li>
+          </ul>
+          <a class="btn btn--red svc__book" href="#booking">Book a quick call<span class="sr-only">: corporate parties &amp; receptions</span></a>
+        </div>
+      </article>
+
+      <article class="svc svc--panel" id="svc-stage" aria-labelledby="svc-stage-h">
+        <figure class="svc__fig">
+          <img src="images/site/stage-emcee.jpg" width="1600" height="900" style="object-position:58% 40%" alt="Kent Axell hosting from the stage under blue and green lighting, a guest laughing beside him" loading="lazy" decoding="async">
+        </figure>
+        <div class="svc__body">
+          <h3 class="svc__h" id="svc-stage-h">Stage &amp; parlour sets</h3>
+          <p class="svc__sub">A seated set after dinner</p>
+          <p class="svc__p svc__wide">There&rsquo;s a moment after dinner when a room either comes together or breaks into small groups. A seated set is how you bring it back. Kent works from the front; Dream follows with classical magic close enough to inspect.</p>
+          <p class="svc__p svc__narrow">After dinner, a room either comes together or breaks into small groups. A seated set brings it back. Kent works from the front; Dream follows with classical magic close enough to inspect.</p>
+          <ul class="svc__ticks">
+            <li>A set for an audience that has sat down to watch</li>
+            <li>Mentalism from Kent Axell, classical magic from Dream Upright</li>
+            <li>Tell us the space and headcount, and we&rsquo;ll tell you what fits</li>
+          </ul>
+          <a class="btn btn--red svc__book" href="#booking">Book a quick call<span class="sr-only">: stage &amp; parlour sets</span></a>
+        </div>
+      </article>
+
+      <article class="svc svc--panel" id="svc-private" aria-labelledby="svc-private-h">
+        <figure class="svc__fig">
+          <img src="images/site/reception-crystal.jpg" width="1170" height="1170" style="object-position:50% 35%" alt="Dream Upright balancing a crystal ball on one hand at an evening reception" loading="lazy" decoding="async">
+        </figure>
+        <div class="svc__body">
+          <h3 class="svc__h" id="svc-private-h">Private celebrations</h3>
+          <p class="svc__sub">Weddings, birthdays &amp; nights at home</p>
+          <p class="svc__p svc__wide">A wedding reception, a milestone birthday, a big night at home. You&rsquo;ve brought together people from separate parts of your life. Two strangers who watch the same card turn into the wrong one aren&rsquo;t strangers any more.</p>
+          <p class="svc__p svc__narrow">A wedding reception, a milestone birthday, a big night at home. Two strangers who watch the same card turn into the wrong one aren&rsquo;t strangers any more.</p>
+          <ul class="svc__ticks">
+            <li>Works at a drinks reception, a dinner table or a living room</li>
+            <li>Close-up at arm&rsquo;s length, where the reaction is the show</li>
+            <li>Brandon&rsquo;s card work for guests who like to watch closely</li>
+          </ul>
+          <a class="btn btn--red svc__book" href="#booking">Book a quick call<span class="sr-only">: private celebrations</span></a>
+        </div>
+      </article>
+
+      <article class="svc svc--panel" id="svc-trade" aria-labelledby="svc-trade-h">
+        <figure class="svc__fig">
+          <img src="images/site/trade-show.jpg" width="1600" height="1200" style="object-position:50% 50%" alt="A magician holding a crowd of delegates at a trade-show stand, the front row laughing" loading="lazy" decoding="async">
+        </figure>
+        <div class="svc__body">
+          <h3 class="svc__h" id="svc-trade-h">Trade shows &amp; conference receptions</h3>
+          <p class="svc__sub">On your stand, all day</p>
+          <p class="svc__p svc__wide">You&rsquo;ve paid for the stand, the floor space and the flights, and people are walking straight past. Close-up magic holds a crowd long enough for your team to say hello properly. Your people open warm instead of cold, all day.</p>
+          <p class="svc__p svc__narrow">You&rsquo;ve paid for the stand and the flights, and people are walking straight past. Close-up magic holds a crowd long enough for your team to say hello properly.</p>
+          <ul class="svc__ticks">
+            <li>Draws a crowd to your stand and keeps it there</li>
+            <li>Your product or message worked into the routine</li>
+            <li>Your team starts every conversation mid-flow, not from scratch</li>
+          </ul>
+          <a class="btn btn--red svc__book" href="#booking">Book a quick call<span class="sr-only">: trade shows &amp; conference receptions</span></a>
+        </div>
+      </article>
+
+    </div>
+
+    <span class="fleuron svc-fleuron" aria-hidden="true"></span>
+
+    <aside class="svc-cta" aria-labelledby="svc-cta-h">
+      <div class="svc-cta__copy">
+        <h3 class="svc-cta__h" id="svc-cta-h">Not sure which one fits?</h3>
+        <p class="svc-cta__p">Tell us the space, the headcount and the date. On a quick call we&rsquo;ll tell you what works for your room<span class="svc__wide"> and who on the team suits it</span>.</p>
+      </div>
+      <a class="btn btn--red btn--lg svc-cta__btn" href="#booking">Book a quick call</a>
+    </aside>
+
+  </div>
+</section>
+
 <!-- ============ CLIENT WALL ============ -->
 <!--
   The bill panel curves down into a deep gold band. Ported from the Kent Axell
@@ -497,117 +618,6 @@
     #praise removed, this is now the only quote anywhere on the page.
   -->
 
-</section>
-
-<!-- ============ SERVICES : WHAT THE SQUAD IS BOOKED FOR ============ -->
-<!--
-  Built to the supplied comps (Services section, desktop@1x and mobile@1x).
-  Four cards, each a kind of evening; the chips jump to them. Phones get the
-  comp's shorter copy: where a paragraph differs, both versions are here and
-  styles.css shows one (.svc__wide / .svc__narrow). Every CTA lands on
-  #booking, per the one-conversion rule. Nothing here states a price, a
-  client or a headcount.
--->
-<section class="sec sec--night services" id="services" aria-labelledby="services-h">
-  <div class="wrap">
-
-    <header class="svc-head">
-      <p class="eyebrow eyebrow--start">What we get booked for</p>
-      <h2 class="svc-head__h" id="services-h">Las Vegas event magic services</h2>
-      <p class="svc-head__lede">Four kinds of evening we know inside out. Pick the one closest to yours<span class="svc__wide"> and we&rsquo;ll shape the set around your room, your run sheet and your guests</span>.</p>
-      <nav class="svc-chips" aria-label="Kinds of evening">
-        <a class="svc-chip" href="#svc-corporate"><span class="svc-chip__n" aria-hidden="true">01</span>Corporate</a>
-        <a class="svc-chip" href="#svc-stage"><span class="svc-chip__n" aria-hidden="true">02</span>Stage &amp; Parlour</a>
-        <a class="svc-chip" href="#svc-private"><span class="svc-chip__n" aria-hidden="true">03</span>Private Celebrations</a>
-        <a class="svc-chip" href="#svc-trade"><span class="svc-chip__n" aria-hidden="true">04</span>Trade Shows</a>
-      </nav>
-    </header>
-
-    <div class="svc-grid">
-
-      <article class="svc" id="svc-corporate" aria-labelledby="svc-corporate-h">
-        <figure class="svc__fig">
-          <img src="images/site/corporate-reception.webp" width="1078" height="745" alt="A magician showing a card to a laughing group at a corporate drinks reception, glasses still in hand" loading="lazy" decoding="async">
-          <span class="svc__tag">Walk-around close-up</span>
-        </figure>
-        <div class="svc__body">
-          <h3 class="svc__h" id="svc-corporate-h"><span class="svc__n" aria-hidden="true">01</span><span>Corporate parties &amp; receptions</span></h3>
-          <p class="svc__p svc__wide">Your guests are already mid-conversation. We don&rsquo;t interrupt it. We come to the tables through the drinks hour and dinner, a few people at a time, and leave each group with something to talk about. Your run sheet stays exactly as you wrote it.</p>
-          <p class="svc__p svc__narrow">Your guests are already mid-conversation. We don&rsquo;t interrupt it. We come to the tables through drinks and dinner, a few people at a time, and leave each group with something to talk about.</p>
-          <ul class="svc__ticks">
-            <li>We come to your guests, so the evening never pauses</li>
-            <li>No stage, no seating plan, no running order to rearrange</li>
-            <li>Book one of us, or all three for the same night</li>
-          </ul>
-          <a class="svc__book" href="#booking">Book a quick call<span class="sr-only">: corporate parties &amp; receptions</span></a>
-        </div>
-      </article>
-
-      <article class="svc" id="svc-stage" aria-labelledby="svc-stage-h">
-        <figure class="svc__fig">
-          <img src="images/site/stage-emcee.jpg" width="1600" height="900" alt="Kent Axell hosting from the stage under blue and green lighting, a guest laughing beside him" loading="lazy" decoding="async">
-          <span class="svc__tag">Seated set</span>
-        </figure>
-        <div class="svc__body">
-          <h3 class="svc__h" id="svc-stage-h"><span class="svc__n" aria-hidden="true">02</span><span>Stage &amp; parlour sets</span></h3>
-          <p class="svc__p svc__wide">There&rsquo;s a moment after dinner when a room either comes together or breaks into small groups. A seated set is how you bring it back. Kent works from the front; Dream follows with classical magic close enough to inspect.</p>
-          <p class="svc__p svc__narrow">After dinner, a room either comes together or breaks into small groups. A seated set brings it back. Kent works from the front; Dream follows with classical magic close enough to inspect.</p>
-          <ul class="svc__ticks">
-            <li>A set for an audience that has sat down to watch</li>
-            <li>Mentalism from Kent Axell, classical magic from Dream Upright</li>
-            <li>Tell us the space and headcount, and we&rsquo;ll tell you what fits</li>
-          </ul>
-          <a class="svc__book" href="#booking">Book a quick call<span class="sr-only">: stage &amp; parlour sets</span></a>
-        </div>
-      </article>
-
-      <article class="svc" id="svc-private" aria-labelledby="svc-private-h">
-        <figure class="svc__fig">
-          <img src="images/site/reception-crystal.jpg" width="1170" height="1170" alt="Dream Upright balancing a crystal ball on one hand at an evening reception" loading="lazy" decoding="async">
-          <span class="svc__tag">Close-up, arm&rsquo;s length</span>
-        </figure>
-        <div class="svc__body">
-          <h3 class="svc__h" id="svc-private-h"><span class="svc__n" aria-hidden="true">03</span><span>Private celebrations</span></h3>
-          <p class="svc__p svc__wide">A wedding reception, a milestone birthday, a big night at home. You&rsquo;ve brought together people from separate parts of your life. Two strangers who watch the same card turn into the wrong one aren&rsquo;t strangers any more.</p>
-          <p class="svc__p svc__narrow">A wedding reception, a milestone birthday, a big night at home. Two strangers who watch the same card turn into the wrong one aren&rsquo;t strangers any more.</p>
-          <ul class="svc__ticks">
-            <li>Works at a drinks reception, a dinner table or a living room</li>
-            <li>Close-up at arm&rsquo;s length, where the reaction is the show</li>
-            <li>Brandon&rsquo;s card work for guests who like to watch closely</li>
-          </ul>
-          <a class="svc__book" href="#booking">Book a quick call<span class="sr-only">: private celebrations</span></a>
-        </div>
-      </article>
-
-      <article class="svc" id="svc-trade" aria-labelledby="svc-trade-h">
-        <figure class="svc__fig">
-          <img src="images/site/trade-show.jpg" width="1600" height="1200" alt="A magician holding a crowd of delegates at a trade-show stand, the front row laughing" loading="lazy" decoding="async">
-          <span class="svc__tag">Booth draw</span>
-        </figure>
-        <div class="svc__body">
-          <h3 class="svc__h" id="svc-trade-h"><span class="svc__n" aria-hidden="true">04</span><span>Trade shows &amp; conference receptions</span></h3>
-          <p class="svc__p svc__wide">You&rsquo;ve paid for the stand, the floor space and the flights, and people are walking straight past. Close-up magic holds a crowd long enough for your team to say hello properly. Your people open warm instead of cold, all day.</p>
-          <p class="svc__p svc__narrow">You&rsquo;ve paid for the stand and the flights, and people are walking straight past. Close-up magic holds a crowd long enough for your team to say hello properly.</p>
-          <ul class="svc__ticks">
-            <li>Draws a crowd to your stand and keeps it there</li>
-            <li>Your product or message worked into the routine</li>
-            <li>Your team starts every conversation mid-flow, not from scratch</li>
-          </ul>
-          <a class="svc__book" href="#booking">Book a quick call<span class="sr-only">: trade shows &amp; conference receptions</span></a>
-        </div>
-      </article>
-
-    </div>
-
-    <aside class="svc-cta" aria-labelledby="svc-cta-h">
-      <div class="svc-cta__copy">
-        <h3 class="svc-cta__h" id="svc-cta-h">Not sure which one fits?</h3>
-        <p class="svc-cta__p">Tell us the space, the headcount and the date. On a quick call we&rsquo;ll tell you what works for your room<span class="svc__wide"> and who on the team suits it</span>.</p>
-      </div>
-      <a class="btn btn--gold svc-cta__btn" href="#booking">Book a quick call</a>
-    </aside>
-
-  </div>
 </section>
 
 <!-- ============ GALLERY ============ -->
