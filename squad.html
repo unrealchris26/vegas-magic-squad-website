@@ -17,10 +17,13 @@
 <meta property="og:image:alt" content="Brandon Williams, Kent Axell and Dream Upright on stage as playing cards fall through the smoke around them">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#07090f">
-<!-- SVG first so the mark stays sharp at every size and in dark mode tabs;
-     the PNG is the fallback for browsers that ignore SVG favicons. -->
+<!-- favicon.ico (16/32/48) is what Google's favicon crawler and older browsers
+     ask for first; the SVG stays sharp in modern tabs, the 192px PNG is the
+     square raster fallback, and iOS uses the opaque apple-touch-icon. -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="images/site/favicon.svg" type="image/svg+xml">
-<link rel="alternate icon" href="images/site/logo.png" type="image/png">
+<link rel="icon" href="images/site/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="images/site/apple-touch-icon.png">
 <link rel="preload" href="fonts/JosefinSans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Montserrat-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
