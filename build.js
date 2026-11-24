@@ -119,6 +119,10 @@ function main() {
   // Netlify reads _headers and _redirects from the publish root. Vercel does
   // not — its equivalents live in vercel.json. These are still copied so the
   // output works on either host; on Vercel they are simply inert files.
+  // sitemap.xml lists every indexable page by its clean canonical URL (privacy
+  // and terms are noindex, so they stay out). Bump <lastmod> when a page
+  // changes. Keep the file free of comments: Google's sitemap reader failed on
+  // one ("Sitemap could not be read") whose text contained tag-like markup.
   for (const extra of ['_headers', '_redirects', 'sitemap.xml']) {
     if (fs.existsSync(path.join(ROOT, extra))) {
       bytes += copy(extra);
