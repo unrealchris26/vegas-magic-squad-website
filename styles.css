@@ -20,6 +20,19 @@
   src:url("fonts/Montserrat-var-latin.woff2") format("woff2-variations");
   font-weight:100 900; font-style:normal; font-display:swap;
 }
+/* Cormorant Garamond: the Conjuring & Cocktails page only, matching its
+   printed one-sheet. A face declared here is only downloaded by a page that
+   actually sets text in it, so the rest of the site never fetches these. */
+@font-face{
+  font-family:"Cormorant Garamond";
+  src:url("fonts/CormorantGaramond-var-latin.woff2") format("woff2-variations");
+  font-weight:300 700; font-style:normal; font-display:swap;
+}
+@font-face{
+  font-family:"Cormorant Garamond";
+  src:url("fonts/CormorantGaramond-Italic-var-latin.woff2") format("woff2-variations");
+  font-weight:300 700; font-style:italic; font-display:swap;
+}
 
 :root{
   /* night: the street outside, the house during the show */
@@ -47,6 +60,7 @@
 
   --disp:"Josefin Sans","Century Gothic","Helvetica Neue",Arial,sans-serif;
   --text:"Montserrat",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --serif:"Cormorant Garamond",Garamond,"Times New Roman",serif;
 
   --trim:clamp(34px,7.9vw,150px);
   --pad:clamp(20px,5vw,72px);
@@ -178,10 +192,13 @@ html{scrollbar-color:var(--gold-deep) var(--night); scrollbar-width:thin}
    pushes the links and the CTA to the right, so it stays. */
 .nav__brand{display:flex; align-items:center; text-decoration:none; margin-right:auto}
 .nav__brand img{width:38px; height:auto}
-.nav__links{display:flex; gap:clamp(16px,2vw,30px)}
+.nav__links{display:flex; gap:clamp(14px,1.4vw,22px)}
+/* .16em rather than the site's usual .2em, and nowrap: with Conjuring &
+   Cocktails in it, the menu needed ~1350px at .2em and wrapped labels onto
+   two lines even at 1440. At .16em it holds one line down to the 1240 fold. */
 .nav__links a{
-  font-size:11.5px; font-weight:600; letter-spacing:.2em; text-transform:uppercase;
-  color:var(--night-tx2); text-decoration:none; padding:7px 0;
+  font-size:11.5px; font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--night-tx2); text-decoration:none; padding:7px 0; white-space:nowrap;
   border-bottom:1.5px solid transparent; transition:color .2s var(--ease), border-color .2s var(--ease);
 }
 .nav__links a:hover{color:var(--gold-hi); border-bottom-color:var(--gold)}
@@ -1012,10 +1029,11 @@ html.is-modal-open{overflow:hidden}
   .foot__grid{grid-template-columns:1fr 1fr; }
   .foot__social{grid-column:1 / -1}
 }
-/* 1040, not 900: the menu carries seven items now, and seven uppercase labels
-   at .2em tracking plus the brand and the CTA stop fitting a 72px bar somewhere
-   just under 1000px. Collapsing earlier is better than a nav that wraps. */
-@media (max-width:1040px){
+/* 1240, not 900: the menu carries seven or eight items now, the longest
+   being "Conjuring & Cocktails", and with the brand and the CTA they stop
+   fitting a 72px bar at about 1210px. Collapsing earlier is better than a
+   nav that wraps. */
+@media (max-width:1240px){
   .nav__links{
     position:fixed; inset:calc(72px + env(safe-area-inset-top,0px)) 0 auto; flex-direction:column; gap:0;
     background:var(--night); border-bottom:1px solid rgba(200,168,80,.3);
@@ -2917,4 +2935,159 @@ html.is-modal-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   /* nothing here moves, so there is nothing to switch off — noted so the next
      person does not go looking for it */
+}
+
+/* ==========================================================================
+   Current page in the menus
+   Set with aria-current="page" on the link, so the state screen readers
+   announce and the state you see are the same attribute.
+   ========================================================================== */
+.nav__links a[aria-current="page"],
+.foot__nav a[aria-current="page"]{color:var(--gold-hi); border-bottom-color:var(--gold)}
+
+/* ==========================================================================
+   Conjuring & Cocktails (/conjuring-and-cocktails)
+   One hero, everything centred, over a slideshow of the event's own six
+   photos. The title is set in Cormorant Garamond after the event's
+   wordmark, with the AND word logo; the rest is the site's own Montserrat,
+   gold and red.
+   ========================================================================== */
+.cchero{
+  position:relative; overflow:hidden; isolation:isolate;
+  min-height:100svh; display:flex; align-items:center;
+  padding:calc(72px + env(safe-area-inset-top,0px) + clamp(32px,6vw,72px)) 0 clamp(56px,8vw,110px);
+  background:var(--night); text-align:center;
+}
+
+/* The slideshow. script.js moves .is-on along slides 1 to 6. The incoming
+   slide fades in on top; the outgoing one keeps .is-off (fully opaque, one
+   layer down) until it is covered, so nothing ever fades to black between
+   slides. Both classes name the same animation, so the drift carries on
+   through the hand-over instead of restarting, and snaps back only once the
+   slide is hidden. Hold 6s + fade 1.8s per slide (HOLD/FADE in script.js);
+   a slide is on screen 9.6s from fade-in to covered, and the 10s drift
+   outlasts that, so it never stops on screen. */
+.ccshow{position:absolute; inset:0; z-index:-2; overflow:hidden; background:var(--night)}
+.ccshow__slide{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:var(--x,50%) 50%;
+  opacity:0; transition:opacity 1.8s cubic-bezier(.4,0,.2,1);
+}
+.ccshow__slide.is-on{opacity:1; z-index:2; animation:ccDrift 10s linear both}
+.ccshow__slide.is-off{opacity:1; z-index:1; transition:none; animation:ccDrift 10s linear both}
+@keyframes ccDrift{
+  from{transform:scale(1.02)}
+  to{transform:scale(1.09)}
+}
+/* A phone held upright sees a narrow slice of each landscape photo. These
+   keep the subject in it: the magician with the cards, the two guests, the
+   table and bell, the magician with the light, the laughing guest, the
+   magician with the box. */
+@media (orientation:portrait){
+  .ccshow__slide:nth-child(1){--x:76%}
+  .ccshow__slide:nth-child(2){--x:45%}
+  .ccshow__slide:nth-child(3){--x:46%}
+  .ccshow__slide:nth-child(4){--x:35%}
+  .ccshow__slide:nth-child(5){--x:41%}
+  .ccshow__slide:nth-child(6){--x:53%}
+}
+@media (prefers-reduced-motion:reduce){
+  .ccshow__slide{animation:none !important; transition:none}
+}
+
+/* The home page darkens only its foot, where its copy sits; here the copy
+   is dead centre, so the whole frame is dimmed and a deeper pool of night
+   sits behind the text block. Measured over all six slides at 390, 1024
+   and 1440: the small gold eyebrow stays at 4.5:1 or better. */
+.cchero__scrim{
+  position:absolute; inset:0; z-index:-1;
+  background:
+    linear-gradient(to bottom, rgba(7,9,15,.6) 0%, rgba(7,9,15,.42) 22%, rgba(7,9,15,.42) 70%, var(--night) 100%);
+}
+/* On a phone the copy runs nearly edge to edge, past where any pool can
+   reach, and candles and lit shelves can land right behind the eyebrow.
+   So the band the copy sits in is dimmed to 78% across the full width:
+   over that, even a pure white photo leaves the gold at 4.8:1. The photos
+   still show clearly above it. */
+@media (max-width:768px){
+  .cchero__scrim{
+    background:
+      linear-gradient(to bottom, rgba(7,9,15,.55) 0%, rgba(7,9,15,.4) 14%, rgba(7,9,15,.78) 34%, rgba(7,9,15,.78) 76%, var(--night) 100%);
+  }
+}
+.cchero__in{position:relative; width:100%; display:flex; flex-direction:column; align-items:center}
+.cchero__in::before{
+  content:""; position:absolute; inset:-40% -8% -30%; z-index:-1; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(7,9,15,.84), rgba(7,9,15,.74) 70%, rgba(7,9,15,0));
+}
+
+.cchero__by{
+  font-family:var(--text); font-weight:600; font-size:clamp(11px,.3vw + 10px,14px);
+  letter-spacing:.3em; text-indent:.3em; text-transform:uppercase; color:var(--gold);
+}
+
+/* The title, set like the printed wordmark: tight letters, the two lines
+   all but touching, both words flush right so the AND logo hangs out to the
+   left of COCKTAILS. Sized off the viewport so the AND + COCKTAILS line, the
+   longer one, fits a 390px phone inside its gutters; the 7.6rem cap holds
+   it on a wide screen. */
+.ccmark{
+  margin-top:clamp(14px,1.8vw,26px);
+  font-family:var(--serif); font-weight:700; text-transform:uppercase;
+  font-size:clamp(2.6rem,12.9vw,7.6rem); line-height:.8; letter-spacing:-.025em;
+  text-align:right; color:#fff;
+}
+.ccmark__line{display:block; white-space:nowrap}
+/* The J's tail drops into the top of COCKTAILS. Lift it above that line and
+   give it a night-coloured outline painted under the fill, so where it
+   crosses the C a hairline cuts the two apart instead of fusing them. */
+.ccmark__j{
+  position:relative; z-index:1;
+  -webkit-text-stroke:.035em var(--night); paint-order:stroke fill;
+}
+/* "AND" is the banner word logo from Brothers WordLogos (Emigre), the same
+   one the printed wordmark uses, drawn as an inline SVG so no font loads.
+   Filled white, its letters are cut out and show the night behind. It
+   rides a little above the baseline and just overlaps the C, as on the
+   print. The SVG is hidden from screen readers; an .sr-only "and" reads in
+   its place. */
+.ccmark__and{display:inline-block; position:relative; z-index:1; margin-right:-.03em}
+.ccmark__and svg{
+  display:block; width:.8em; height:auto; fill:#fff;
+  translate:0 -.12em;
+}
+
+.cchero__tag{
+  margin-top:clamp(10px,1.4vw,20px);
+  font-family:var(--serif); font-style:italic; font-weight:500;
+  font-size:clamp(1.45rem,1.9vw + .9rem,2.4rem); line-height:1.15; color:var(--night-tx);
+}
+.cchero__cta{margin-top:clamp(28px,3.4vw,44px)}
+
+/* the event's red pill, sentence case */
+.ccbtn{
+  --bg:var(--red); --fg:#fdf6ea; --bd:var(--red);
+  border-radius:999px; padding:.85em 1.7em; min-height:56px;
+  font-size:clamp(15px,.35vw + 13.5px,17px); letter-spacing:.01em; text-transform:none;
+  white-space:normal; text-wrap:balance;
+}
+.ccbtn:hover{--bg:var(--red-hi); --bd:var(--red-hi)}
+
+/* ==========================================================================
+   Touch targets, on touch screens only
+   The footer links are 20px of text, and the social and menu buttons sit at
+   42-43px. On a finger-driven screen each gets a 44px hit area; the links
+   grow theirs with an invisible pseudo-element and enough gap that
+   neighbouring areas never overlap, so the underline stays on the text.
+   Mouse and trackpad layouts are untouched.
+   ========================================================================== */
+@media (pointer:coarse){
+  .foot__nav{gap:24px}
+  .foot__nav a,
+  .foot__legalnav a{position:relative}
+  .foot__nav a::after,
+  .foot__legalnav a::after{content:""; position:absolute; inset:-12px -6px}
+  .foot__legalnav{row-gap:24px}
+  .foot__social a{width:44px; height:44px}
+  .nav__toggle{min-width:44px; min-height:44px}
 }

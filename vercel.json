@@ -35,6 +35,12 @@
       ]
     },
     {
+      "source": "/conjuring-and-cocktails",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
       "source": "/privacy",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
@@ -93,6 +99,7 @@
     { "source": "/index.html", "destination": "/", "statusCode": 301 },
     { "source": "/squad.html", "destination": "/squad", "statusCode": 301 },
     { "source": "/kent-axell.html", "destination": "/kent-axell", "statusCode": 301 },
+    { "source": "/conjuring-and-cocktails.html", "destination": "/conjuring-and-cocktails", "statusCode": 301 },
     { "source": "/privacy.html", "destination": "/privacy", "statusCode": 301 },
     { "source": "/terms.html", "destination": "/terms", "statusCode": 301 }
   ]

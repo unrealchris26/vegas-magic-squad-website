@@ -28,7 +28,7 @@ const OUT = path.join(ROOT, 'dist');
 // The pages and the two shared files; every asset below is discovered.
 // 404.html is served by Vercel for any unmatched path; it uses root-absolute
 // asset paths, which collect() normalises below.
-const ENTRIES = ['index.html', 'squad.html', 'kent-axell.html', 'privacy.html', 'terms.html', '404.html', 'styles.css', 'script.js'];
+const ENTRIES = ['index.html', 'squad.html', 'kent-axell.html', 'conjuring-and-cocktails.html', 'privacy.html', 'terms.html', '404.html', 'styles.css', 'script.js'];
 
 // Only these get pulled in by reference. Keeps a stray mailto: or #anchor out.
 const ASSET_EXT = /\.(?:css|js|mjs|woff2?|ttf|otf|jpe?g|png|webp|avif|gif|svg|ico|webmanifest|mp4|webm)$/i;

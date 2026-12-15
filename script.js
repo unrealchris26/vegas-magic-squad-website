@@ -214,6 +214,70 @@
   })();
 
   /* ------------------------------------------------------------------ *
+   * 3d. Conjuring & Cocktails slideshow : slides 1 to 6, on a loop.
+   *
+   *     Slide 1 is in the HTML with .is-on, so it is what shows without
+   *     JS. The rest sit in data-src and load once the page has. Each
+   *     step moves .is-on to the next slide and leaves .is-off on the one
+   *     before, so the new slide fades in over it (styles.css). A slide
+   *     that has not loaded yet is waited for rather than shown blank.
+   *     Reduced motion: slide 1 stands and nothing else downloads. The
+   *     timer stops off screen and in a background tab.
+   * ------------------------------------------------------------------ */
+  (function ccShow() {
+    var show = document.querySelector('.ccshow');
+    if (!show) return;
+    var slides = Array.prototype.slice.call(show.querySelectorAll('.ccshow__slide'));
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (slides.length < 2 || calm.matches) return;
+
+    var HOLD = 6000, FADE = 1800;   // keep FADE in step with styles.css
+    var at = 0, timer = null, onScreen = true, first = true;
+
+    function load(img) {
+      if (img.dataset.src && !img.getAttribute('src')) img.src = img.dataset.src;
+    }
+    function ready(img) { return img.complete && img.naturalWidth > 0; }
+    function loadAll() { slides.forEach(load); }
+    if (document.readyState === 'complete') loadAll();
+    else window.addEventListener('load', loadAll);
+
+    function step() {
+      timer = null;
+      var next = slides[(at + 1) % slides.length];
+      if (!ready(next)) { load(next); timer = setTimeout(step, 500); return; }
+      slides.forEach(function (s) { s.classList.remove('is-off'); });
+      slides[at].classList.remove('is-on');
+      slides[at].classList.add('is-off');
+      next.classList.add('is-on');
+      at = (at + 1) % slides.length;
+      run();
+    }
+    function run() {
+      if (timer || !onScreen || document.hidden || calm.matches) return;
+      // slide 1 is already up when the page opens; later slides spend FADE
+      // arriving, so they get it on top of their hold
+      timer = setTimeout(step, first ? HOLD : HOLD + FADE);
+      first = false;
+    }
+    function halt() { clearTimeout(timer); timer = null; }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) halt(); else run();
+    });
+    if (calm.addEventListener) {
+      calm.addEventListener('change', function (e) { if (e.matches) halt(); else run(); });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+        if (onScreen) run(); else halt();
+      }, { threshold: 0.05 }).observe(show);
+    }
+    run();
+  })();
+
+  /* ------------------------------------------------------------------ *
    * 4. Showreel rail : swipeable on phones, drifting left on its own.
    *
    *    The swipe is the browser's — the rail is a native overflow-x
