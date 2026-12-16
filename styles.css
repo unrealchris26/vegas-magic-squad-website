@@ -3023,7 +3023,7 @@ html.is-modal-open{overflow:hidden}
 
 .cchero__by{
   font-family:var(--text); font-weight:600; font-size:clamp(11px,.3vw + 10px,14px);
-  letter-spacing:.3em; text-indent:.3em; text-transform:uppercase; color:var(--gold);
+  letter-spacing:.3em; text-indent:.3em; text-transform:uppercase; color:#f2e8d5;
 }
 
 /* The title, set like the printed wordmark: tight letters, the two lines
@@ -3035,32 +3035,58 @@ html.is-modal-open{overflow:hidden}
   margin-top:clamp(14px,1.8vw,26px);
   font-family:var(--serif); font-weight:700; text-transform:uppercase;
   font-size:clamp(2.6rem,12.9vw,7.6rem); line-height:.8; letter-spacing:-.025em;
-  text-align:right; color:#fff;
+  text-align:right; color:#d2b462;
+  /* Gold in the logo's own range (#816a2e to #ecd483, sampled from
+     logo.png), one smooth fall from pale at the cap tops to a deeper gold
+     at the baseline, as the logo's light falls. One band per line: each
+     line gets its own .8em band, so both carry it at the same height. */
+  --cc-gold:linear-gradient(180deg,
+    #efd98d 0%, #e8cd7d 18%, #dcbf6b 38%, #cdae5a 58%, #bf9f4c 78%, #b3943f 100%);
 }
-.ccmark__line{display:block; white-space:nowrap}
-/* The J's tail drops into the top of COCKTAILS. Lift it above that line and
-   give it a night-coloured outline painted under the fill, so where it
-   crosses the C a hairline cuts the two apart instead of fusing them. */
-.ccmark__j{
-  position:relative; z-index:1;
-  -webkit-text-stroke:.035em var(--night); paint-order:stroke fill;
+/* Each line is its own raised piece of gold. The relief, all in em so it
+   scales with the title: a pale lip along the top edges, three steps of
+   bronze below for the thickness, then a soft cast shadow. Line 1 sits in
+   front of line 2, so where the J's tail drops into the top of COCKTAILS
+   it casts its shadow onto the C and the two read as separate pieces of
+   metal. The padding (taken back by the margin) gives the gold room past
+   the .8em line: the cap tops, and line 1's J tail. */
+.ccmark__line{
+  display:block; white-space:nowrap; position:relative;
+  padding:.12em 0; margin:-.12em 0;
+  filter:
+    drop-shadow(0 -.006em 0 rgba(255,238,180,.55))
+    drop-shadow(0 .009em 0 #7a6327)
+    drop-shadow(0 .009em 0 #5d4b1d)
+    drop-shadow(0 .009em 0 #403314)
+    drop-shadow(0 .04em .05em rgba(0,0,0,.6));
+}
+.ccmark__line:first-child{z-index:2; padding-bottom:.45em; margin-bottom:-.45em}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .ccmark__line{
+    /* One band, not repeated: the J's tail hangs below the band, and a
+       repeat would restart it at the palest gold there. Past the band the
+       fill carries on in the band's own last colour. */
+    background-image:var(--cc-gold); background-size:100% .8em; background-repeat:no-repeat;
+    background-origin:content-box; background-color:#b3943f;
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
 }
 /* "AND" is the banner word logo from Brothers WordLogos (Emigre), the same
    one the printed wordmark uses, drawn as an inline SVG so no font loads.
-   Filled white, its letters are cut out and show the night behind. It
-   rides a little above the baseline and just overlaps the C, as on the
-   print. The SVG is hidden from screen readers; an .sr-only "and" reads in
+   Filled with the same gold (its own gradient, #ccand-gold in the markup)
+   and lifted by the title's relief; its letters are cut out. It rides
+   up between the two lines and just overlaps the C of COCKTAILS. The SVG is hidden from screen readers; an .sr-only "and" reads in
    its place. */
 .ccmark__and{display:inline-block; position:relative; z-index:1; margin-right:-.03em}
 .ccmark__and svg{
-  display:block; width:.8em; height:auto; fill:#fff;
-  translate:0 -.12em;
+  display:block; width:.8em; height:auto; fill:url(#ccand-gold);
+  translate:0 -.3em;
 }
 
 .cchero__tag{
   margin-top:clamp(10px,1.4vw,20px);
   font-family:var(--serif); font-style:italic; font-weight:500;
-  font-size:clamp(1.45rem,1.9vw + .9rem,2.4rem); line-height:1.15; color:var(--night-tx);
+  font-size:clamp(1.45rem,1.9vw + .9rem,2.4rem); line-height:1.15; color:#f2e8d5;
 }
 .cchero__cta{margin-top:clamp(28px,3.4vw,44px)}
 
