@@ -62,11 +62,16 @@
     <nav class="nav__links" id="navlinks" aria-label="Primary">
       <a href="#top">Home</a>
       <a href="#booking">Book a Call</a>
-      <a href="#services">Services</a>
+      <div class="nav__sub">
+        <a class="nav__subtop" href="#services">Services</a>
+        <button class="nav__caret" type="button" aria-expanded="false" aria-controls="navsub-services" aria-label="More services"><svg viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4"/></svg></button>
+        <div class="nav__menu" id="navsub-services">
+          <a href="/conjuring-and-cocktails">Conjuring &amp; Cocktails</a>
+        </div>
+      </div>
       <a href="#gallery">Gallery</a>
       <a href="#about">Our Performers</a>
       <a href="#quotes">Reviews</a>
-      <a href="/conjuring-and-cocktails">Conjuring &amp; Cocktails</a>
     </nav>
 
     <a class="btn btn--red nav__cta" href="#booking">Book a Quick Call</a>

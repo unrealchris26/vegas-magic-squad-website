@@ -121,6 +121,32 @@
   }
 
   /* ------------------------------------------------------------------ *
+   * 3a. Nav dropdowns (Services > Conjuring & Cocktails).
+   *     Hover opens them for a mouse in CSS; the caret button is the
+   *     disclosure for keyboard and touch. It closes on Escape (focus
+   *     back to the caret), on a click outside, and when focus leaves.
+   *     In the burger menu the caret is hidden and the item shows inline.
+   * ------------------------------------------------------------------ */
+  Array.prototype.forEach.call(document.querySelectorAll('.nav__sub'), function (sub) {
+    var btn = sub.querySelector('.nav__caret');
+    if (!btn) return;
+    function set(open) {
+      sub.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    }
+    btn.addEventListener('click', function () { set(!sub.classList.contains('is-open')); });
+    sub.addEventListener('focusout', function (e) {
+      if (!sub.contains(e.relatedTarget)) set(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!sub.contains(e.target)) set(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sub.classList.contains('is-open')) { set(false); btn.focus(); }
+    });
+  });
+
+  /* ------------------------------------------------------------------ *
    * 3b. Hero title: the logo's entrance, once, on load. ~2.4s.
    *     Designed and proofed as a HyperFrames composition in logo-intro/;
    *     markEntrance() is the same function as there, so a change made in

@@ -202,6 +202,38 @@ html{scrollbar-color:var(--gold-deep) var(--night); scrollbar-width:thin}
   border-bottom:1.5px solid transparent; transition:color .2s var(--ease), border-color .2s var(--ease);
 }
 .nav__links a:hover{color:var(--gold-hi); border-bottom-color:var(--gold)}
+
+/* Services carries a dropdown (Conjuring & Cocktails). "Services" itself
+   stays a link to the section; the caret beside it is the disclosure
+   button that opens the menu for keyboard and touch, and hover opens it for
+   a mouse. The panel hangs 14px under the bar; its ::before bridges that
+   gap so the pointer can travel down without the menu closing. */
+.nav__sub{position:relative; display:flex; align-items:center; gap:5px}
+.nav__caret{
+  position:relative; display:grid; place-items:center; width:16px; height:16px; padding:0;
+  background:none; border:0; color:var(--night-tx2); cursor:pointer;
+  transition:color .2s var(--ease);
+}
+.nav__caret::after{content:""; position:absolute; inset:-12px -8px}
+.nav__caret svg{width:9px; height:6px; fill:none; stroke:currentColor; stroke-width:1.5; transition:rotate .2s var(--ease)}
+.nav__sub:hover .nav__caret,
+.nav__caret[aria-expanded="true"]{color:var(--gold-hi)}
+.nav__caret[aria-expanded="true"] svg{rotate:180deg}
+.nav__caret:focus-visible{outline:1px solid var(--gold); outline-offset:3px}
+.nav__menu{
+  position:absolute; top:calc(100% + 14px); left:-20px; min-width:250px;
+  padding:6px 20px; background:var(--night);
+  border:1px solid rgba(200,168,80,.3); box-shadow:0 18px 40px rgba(0,0,0,.5);
+  opacity:0; visibility:hidden; translate:0 -6px;
+  transition:opacity .18s var(--ease), translate .18s var(--ease), visibility 0s linear .18s;
+}
+.nav__menu::before{content:""; position:absolute; inset:-15px 0 100%}
+.nav__sub:hover .nav__menu,
+.nav__sub.is-open .nav__menu{opacity:1; visibility:visible; translate:0 0; transition-delay:0s}
+.nav__menu a{display:block; width:fit-content; padding:12px 0}
+/* On the event's own page, Services shows as the section you are in. */
+.nav__sub:has([aria-current="page"]) .nav__subtop{color:var(--gold-hi)}
+
 .nav__cta{padding:.78em 1.25em; min-height:40px}
 .nav__toggle{display:none; background:none; border:1px solid rgba(200,168,80,.4); padding:10px 9px; cursor:pointer}
 .nav__toggle span{display:block; width:20px; height:1.5px; background:var(--gold); margin:4px 0; transition:transform .25s var(--ease), opacity .2s}
@@ -1041,6 +1073,18 @@ html.is-modal-open{overflow:hidden}
   }
   .nav__links.is-open{display:flex}
   .nav__links a{padding:14px 0; border-bottom:1px solid rgba(200,168,80,.14); font-size:13px}
+  /* In the burger menu the dropdown is simply open: its item sits under
+     Services, indented, so nothing needs a second tap. */
+  .nav__sub{display:block}
+  .nav__subtop{display:block}
+  .nav__caret{display:none}
+  .nav__menu{
+    position:static; min-width:0; padding:0 0 0 18px;
+    background:none; border:0; box-shadow:none;
+    opacity:1; visibility:visible; translate:none; transition:none;
+  }
+  .nav__menu::before{display:none}
+  .nav__menu a{width:auto}
   .nav__toggle{display:block; order:3}
 }
 /* The CTA keeps its own, lower threshold. The links collapse at 1040 because
