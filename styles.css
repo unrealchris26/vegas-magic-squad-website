@@ -3143,6 +3143,210 @@ html.is-modal-open{overflow:hidden}
 }
 .ccbtn:hover{--bg:var(--red-hi); --bd:var(--red-hi)}
 
+/* --------------------------------------------------------------------------
+   The experience, under the hero, laid out like the printed one-sheet:
+   three framed photos on one line, then the heading and the paragraph,
+   centred. The hero already fades to night at its foot, so this sits on
+   the same ground with no seam. Type stays in the hero's voice: Cormorant
+   capitals in the title's gold for the heading, Cormorant at reading size
+   in the hero's cream for the copy.
+   -------------------------------------------------------------------------- */
+.ccexp{
+  background:var(--night); text-align:center;
+  padding:clamp(64px,8vw,128px) 0 clamp(80px,10vw,152px);
+}
+.ccexp__in{display:flex; flex-direction:column; align-items:center}
+
+/* One wide, two square. With the columns at 2fr 1fr 1fr the wide photo is
+   exactly twice the width of a square, so at 2:1 all three stand the same
+   height. On a phone the wide one takes the first row on its own. */
+.ccexp__photos{
+  width:100%; max-width:1180px;
+  display:grid; grid-template-columns:2fr 1fr 1fr; gap:clamp(10px,1.5vw,20px);
+}
+@media (max-width:640px){
+  .ccexp__photos{grid-template-columns:1fr 1fr}
+  .ccexp__ph--wide{grid-column:1 / -1}
+}
+
+/* The frame is the title's metal: a 2px band falling from pale gold at the
+   top to the deep gold at the foot, as the light falls on the letters
+   above. A dark 4px mat sits between the band and the photo, so the gold
+   reads as a frame, not a border on a picture. */
+.ccexp__ph{
+  position:relative; overflow:hidden; aspect-ratio:1;
+  padding:4px; background:var(--night);
+  border:2px solid #b3943f;
+  border-image:linear-gradient(180deg,#efd98d 0%,#cdae5a 45%,#8a6d2c 100%) 1;
+}
+.ccexp__ph--wide{aspect-ratio:2}
+.ccexp__ph img{
+  display:block; width:100%; height:100%; object-fit:cover;
+  filter:saturate(.92) contrast(1.04);
+}
+
+.ccexp__h{
+  margin-top:clamp(40px,5vw,72px);
+  font-family:var(--serif); font-weight:600; text-transform:uppercase;
+  font-size:clamp(1.55rem,2.1vw + .8rem,2.75rem); line-height:1.08; letter-spacing:.035em;
+  color:#dcbf6b; text-wrap:balance;
+}
+/* Two halves that never split from each other: A PRIVATE SPEAKEASY over
+   EXPERIENCE IN LAS VEGAS, or one line once both fit. On a phone the
+   second half is too wide on its own and balances over two lines. */
+.ccexp__hl{display:inline-block; text-wrap:balance}
+.ccexp__p{
+  max-width:58ch; margin-top:clamp(14px,1.6vw,22px);
+  font-family:var(--serif); font-weight:500;
+  font-size:clamp(1.15rem,.45vw + 1.02rem,1.42rem); line-height:1.5;
+  color:#f2e8d5; text-wrap:pretty;
+}
+
+/* The one moment: on first sight each frame wipes up from its foot, left to
+   right, while the photo inside settles from a slight push-in, and the
+   words follow. script.js arms this only with IntersectionObserver and full
+   motion, so without either everything is simply there. */
+.ccexp.is-armed .ccexp__ph{clip-path:inset(100% 0 0 0)}
+.ccexp.is-armed .ccexp__ph img{scale:1.14}
+.ccexp.is-armed .ccexp__h,
+.ccexp.is-armed .ccexp__p{opacity:0; translate:0 14px}
+.ccexp.is-armed.is-in .ccexp__ph{
+  clip-path:inset(0);
+  transition:clip-path 1.15s var(--ease) calc(var(--i) * 140ms);
+}
+.ccexp.is-armed.is-in .ccexp__ph img{
+  scale:1;
+  transition:scale 1.8s var(--ease) calc(var(--i) * 140ms);
+}
+.ccexp.is-armed.is-in .ccexp__h,
+.ccexp.is-armed.is-in .ccexp__p{
+  opacity:1; translate:0 0;
+  transition:opacity .9s var(--ease) .45s, translate .9s var(--ease) .45s;
+}
+.ccexp.is-armed.is-in .ccexp__p{transition-delay:.58s}
+
+/* --------------------------------------------------------------------------
+   Who it's for, and the way in: the foot of the one-sheet. The line in
+   gold italic, IDEAL FOR in the experience heading's small capitals, the
+   occasions in cream with small gold diamonds between them, then the red
+   pill and the direct contacts. Same night ground, so the page reads as
+   one printed sheet from the title down.
+   -------------------------------------------------------------------------- */
+.ccfit{
+  background:var(--night); text-align:center;
+  padding:0 0 clamp(88px,10vw,150px);
+}
+.ccfit__in{display:flex; flex-direction:column; align-items:center}
+
+.ccfit__line{
+  font-family:var(--serif); font-style:italic; font-weight:500;
+  font-size:clamp(2rem,3vw + 1rem,3.9rem); line-height:1.08; letter-spacing:-.005em;
+  color:#dcbf6b; text-wrap:balance;
+}
+
+.ccfit__h{
+  margin-top:clamp(32px,4vw,56px);
+  font-family:var(--serif); font-weight:600; text-transform:uppercase;
+  font-size:clamp(1.05rem,.5vw + .92rem,1.35rem); letter-spacing:.16em; text-indent:.16em;
+  color:#dcbf6b;
+}
+
+/* The occasions as a row of tall cards: four in view on a computer, three
+   on a tablet, one and a peek of the next on a phone. The row is a native
+   sideways scroller with snap, so swipe, trackpad and keyboard all behave
+   as they do everywhere else; the arrows (script.js, ccDeck) only step it
+   a card at a time. Each card is framed like the experience photos above:
+   the same falling-gold band and dark mat, square corners. */
+.ccdeck{
+  --gap:clamp(12px,1.4vw,20px);
+  position:relative; width:100%; max-width:1180px;
+  margin-top:clamp(18px,2vw,28px);
+}
+.ccdeck__track{
+  list-style:none; margin:0; padding:0;
+  display:flex; gap:var(--gap);
+  overflow-x:auto; overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory; scrollbar-width:none;
+}
+.ccdeck__track::-webkit-scrollbar{display:none}
+.ccdeck__track:focus-visible{outline:2px solid var(--gold-hi); outline-offset:6px}
+.ccdeck__card{
+  flex:0 0 calc((100% - 3 * var(--gap)) / 4);
+  scroll-snap-align:start;
+  position:relative; aspect-ratio:5 / 7; overflow:hidden;
+  padding:4px; background:var(--night);
+  border:2px solid #b3943f;
+  border-image:linear-gradient(180deg,#efd98d 0%,#cdae5a 45%,#8a6d2c 100%) 1;
+  text-align:center;
+}
+@media (max-width:1079px){ .ccdeck__card{flex-basis:calc((100% - 2 * var(--gap)) / 3)} }
+@media (max-width:699px){ .ccdeck__card{flex-basis:76%} }
+.ccdeck__card img{
+  display:block; width:100%; height:100%; object-fit:cover;
+  filter:saturate(.92) contrast(1.04);
+}
+/* Night rises from the foot of each photo so the words sit on it. */
+.ccdeck__card::after{
+  content:""; position:absolute; inset:4px; pointer-events:none;
+  background:linear-gradient(to top, rgba(7,9,15,.96) 0%, rgba(7,9,15,.82) 24%, rgba(7,9,15,.35) 48%, rgba(7,9,15,0) 66%);
+}
+.ccdeck__copy{
+  position:absolute; z-index:1; left:4px; right:4px; bottom:4px;
+  padding:0 clamp(14px,1.4vw,20px) clamp(18px,1.9vw,26px);
+}
+.ccdeck__t{
+  font-family:var(--serif); font-weight:700; text-transform:uppercase;
+  font-size:clamp(1.7rem,1.3vw + 1.05rem,2.3rem); line-height:.92; letter-spacing:.005em;
+  color:#f2e8d5; text-wrap:balance;
+}
+.ccdeck__p{
+  margin-top:10px;
+  font-family:var(--text); font-weight:600;
+  font-size:clamp(12.5px,.2vw + 11.8px,14px); line-height:1.4;
+  color:#e6dccb; text-wrap:balance;
+}
+
+/* The arrows: round dark plates with a gold hairline, sitting
+   over the row's two edges, as in the reference. A finger swipes instead,
+   so a narrow screen drops them. aria-disabled, not disabled, at either
+   end, so a keyboard user's focus is never thrown back to the page. */
+.ccdeck__arrow{
+  position:absolute; z-index:2; top:50%; translate:0 -50%;
+  width:48px; height:48px; border-radius:50%;
+  display:grid; place-items:center; padding:0; cursor:pointer;
+  background:rgba(7,9,15,.82); border:1px solid var(--gold-deep); color:var(--gold-hi);
+  transition:border-color .2s var(--ease), background-color .2s var(--ease), opacity .2s var(--ease);
+}
+.ccdeck__arrow--prev{left:-24px}
+.ccdeck__arrow--next{right:-24px}
+.ccdeck__arrow svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.ccdeck__arrow:hover{border-color:var(--gold); background:var(--night-2)}
+.ccdeck__arrow:focus-visible{outline:2px solid var(--gold-hi); outline-offset:3px}
+.ccdeck__arrow[aria-disabled="true"]{opacity:.3; cursor:default}
+.ccdeck__arrow[aria-disabled="true"]:hover{border-color:var(--gold-deep); background:rgba(7,9,15,.82)}
+@media (max-width:1279px){
+  .ccdeck__arrow--prev{left:-14px}
+  .ccdeck__arrow--next{right:-14px}
+}
+@media (max-width:699px){ .ccdeck__arrow{display:none} }
+
+.ccfit__cta{margin-top:clamp(40px,4.6vw,64px)}
+
+/* The home page's direct contacts, quiet under the button. Each link gets
+   a 44px-tall hit area from its padding; the dot between them is drawn. */
+.ccfit__direct{
+  margin-top:clamp(14px,1.6vw,20px);
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center; column-gap:14px;
+  font-family:var(--text); font-size:clamp(13px,.2vw + 12.5px,15px); letter-spacing:.02em;
+}
+.ccfit__direct a{
+  display:inline-flex; align-items:center; min-height:44px; padding:0 2px;
+  color:var(--night-tx2); text-decoration:underline; text-decoration-color:rgba(200,168,80,.45);
+  text-underline-offset:4px; transition:color .2s var(--ease), text-decoration-color .2s var(--ease);
+}
+.ccfit__direct a:hover{color:#f2e8d5; text-decoration-color:var(--gold)}
+.ccfit__dot{width:3px; height:3px; border-radius:50%; background:var(--gold-deep)}
+
 /* ==========================================================================
    Touch targets, on touch screens only
    The footer links are 20px of text, and the social and menu buttons sit at

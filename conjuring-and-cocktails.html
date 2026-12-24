@@ -68,9 +68,11 @@
 
 <!--
   CONJURING & COCKTAILS. A corporate speakeasy evening the Squad books.
-  One hero and nothing else: the title, the line under it and the way to
-  book. The title is live text in Cormorant Garamond rather than the
-  wordmark image, so it stays sharp at this size and reads as the H1.
+  The hero (the title, the line under it and the way to book), the
+  experience, then who it's for and how to get in touch, in the order of
+  the printed one-sheet. The title is live text
+  in Cormorant Garamond rather than the wordmark image, so it stays sharp
+  at this size and reads as the H1.
 -->
 <main class="ccpage" id="ccmain">
   <section class="cchero" aria-labelledby="cc-h">
@@ -101,6 +103,83 @@
       <!-- Lands on the home page's booking form, like every other booking
            button on the site. One form, so a visitor never has to choose. -->
       <p class="cchero__cta"><a class="btn ccbtn" href="/#booking">Contact Us To Discuss Your Event</a></p>
+    </div>
+  </section>
+
+  <!-- THE EXPERIENCE. Laid out like the printed one-sheet: three photos in
+       gold frames, one wide and two square, with the heading and the
+       paragraph centred under them. The photos are the event's own, so
+       they carry alt text. script.js wipes them in once, on first sight. -->
+  <section class="ccexp" id="experience" aria-labelledby="ccexp-h">
+    <div class="wrap ccexp__in">
+      <div class="ccexp__photos">
+        <div class="ccexp__ph ccexp__ph--wide" style="--i:0">
+          <img src="/images/site/cc-exp-room-1400.webp" srcset="/images/site/cc-exp-room-800.webp 800w, /images/site/cc-exp-room-1400.webp 1400w" sizes="(max-width:640px) calc(100vw - 40px), min(590px, 48vw)" width="1400" height="700" alt="Two magicians seated on a tufted sofa in a red-walled speakeasy lounge, one holding a gold deck of cards" loading="lazy" decoding="async">
+        </div>
+        <div class="ccexp__ph" style="--i:1">
+          <img src="/images/site/cc-exp-laugh.webp" width="720" height="720" alt="Guests smiling at a candlelit table" loading="lazy" decoding="async">
+        </div>
+        <div class="ccexp__ph" style="--i:2">
+          <img src="/images/site/cc-exp-gasp.webp" width="720" height="720" alt="A guest covers their face, laughing in disbelief, as the room reacts" loading="lazy" decoding="async">
+        </div>
+      </div>
+
+      <h2 class="ccexp__h" id="ccexp-h"><span class="ccexp__hl">A Private Speakeasy</span> <span class="ccexp__hl">Experience in Las Vegas</span></h2>
+      <p class="ccexp__p">In small groups, guests move through candlelit spaces, taste craft cocktails and take part in close-up magic. Perhaps a card is chosen at one table and a mind is read at the next. As the evening unfolds, colleagues learn a trick, trade theories and maybe even share a secret.</p>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR, AND THE WAY IN. The rest of the one-sheet: the line,
+       the occasions it suits, the button and the direct contacts. The
+       email and phone are the
+       home page's own (its "Prefer to reach us directly?" block). -->
+  <section class="ccfit" aria-labelledby="ccfit-h">
+    <div class="wrap ccfit__in">
+      <p class="ccfit__line">&ldquo;The Perfect Off-Site Event&rdquo;</p>
+
+      <h2 class="ccfit__h" id="ccfit-h">Ideal for</h2>
+      <!-- The occasions, one card each, in a row that scrolls sideways: swipe
+           on a phone, the arrows on a computer (script.js, ccDeck). The photos
+           only set the mood under each title, so their alts are empty. -->
+      <div class="ccdeck">
+        <button class="ccdeck__arrow ccdeck__arrow--prev" type="button" aria-controls="ccdeck-track" aria-label="Previous occasions"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <ul class="ccdeck__track" id="ccdeck-track" tabindex="0" aria-label="Occasions, scroll sideways for more">
+          <li class="ccdeck__card">
+            <img src="/images/site/cc-ideal-offsite.webp" width="560" height="784" alt="" loading="lazy" decoding="async">
+            <div class="ccdeck__copy"><h3 class="ccdeck__t">Corporate Off-Sites</h3><p class="ccdeck__p">A night out of the office, together</p></div>
+          </li>
+          <li class="ccdeck__card">
+            <img src="/images/site/cc-ideal-team.webp" width="560" height="784" alt="" loading="lazy" decoding="async">
+            <div class="ccdeck__copy"><h3 class="ccdeck__t">Team Building</h3><p class="ccdeck__p">Colleagues trading theories at every table</p></div>
+          </li>
+          <li class="ccdeck__card">
+            <img src="/images/site/cc-ideal-exec.webp" width="560" height="784" alt="" loading="lazy" decoding="async">
+            <div class="ccdeck__copy"><h3 class="ccdeck__t">Executive Retreats</h3><p class="ccdeck__p">An intimate evening for the leadership team</p></div>
+          </li>
+          <li class="ccdeck__card">
+            <img src="/images/site/cc-ideal-vip.webp" width="560" height="784" alt="" loading="lazy" decoding="async">
+            <div class="ccdeck__copy"><h3 class="ccdeck__t">VIP Client Events</h3><p class="ccdeck__p">Cocktails and close-up magic for your best clients</p></div>
+          </li>
+          <li class="ccdeck__card">
+            <img src="/images/site/cc-ideal-travel.webp" width="560" height="784" alt="" loading="lazy" decoding="async">
+            <div class="ccdeck__copy"><h3 class="ccdeck__t">Incentive Travel</h3><p class="ccdeck__p">A Las Vegas night to reward your top performers</p></div>
+          </li>
+          <li class="ccdeck__card">
+            <img src="/images/site/cc-ideal-private.webp" width="560" height="784" alt="" loading="lazy" decoding="async">
+            <div class="ccdeck__copy"><h3 class="ccdeck__t">Private Celebrations</h3><p class="ccdeck__p">Candlelit magic for a milestone night</p></div>
+          </li>
+          <li class="ccdeck__card">
+            <img src="/images/site/cc-ideal-conf.webp" width="560" height="784" alt="" loading="lazy" decoding="async">
+            <div class="ccdeck__copy"><h3 class="ccdeck__t">Convention &amp; Conference Groups</h3><p class="ccdeck__p">An evening out after a long day on the floor</p></div>
+          </li>
+        </ul>
+        <button class="ccdeck__arrow ccdeck__arrow--next" type="button" aria-controls="ccdeck-track" aria-label="Next occasions"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+
+      <p class="ccfit__cta"><a class="btn ccbtn" href="/#booking">Contact Us To Discuss Your Event</a></p>
+      <p class="ccfit__direct">
+        <a href="mailto:events@magicsquad.vegas">events@magicsquad.vegas</a><span class="ccfit__dot" aria-hidden="true"></span><a href="tel:+12074583115">(207) 458-3115</a>
+      </p>
     </div>
   </section>
 </main>

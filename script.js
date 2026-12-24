@@ -303,6 +303,64 @@
     run();
   })();
 
+  /* The experience section's photos wipe in once, the first time it comes
+     into view (styles.css, .ccexp.is-armed). Armed here rather than in the
+     markup, so with no observer or with reduced motion nothing is ever
+     hidden. Already in view when the page opens (a reload part-way down):
+     shown at once, with no wipe. */
+  (function ccExp() {
+    var sec = document.querySelector('.ccexp');
+    if (!sec || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var r = sec.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) return;
+    sec.classList.add('is-armed');
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      sec.classList.add('is-in');
+      io.disconnect();
+    }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+    io.observe(sec);
+  })();
+
+  /* The "Ideal for" cards (styles.css, .ccdeck). The row scrolls by itself
+     (swipe, trackpad, Shift+wheel, arrow keys once focused); these buttons
+     step it one card at a time and dim at either end. The step is measured
+     from a real card each press, so it holds at every breakpoint. */
+  (function ccDeck() {
+    var deck = document.querySelector('.ccdeck');
+    if (!deck) return;
+    var track = deck.querySelector('.ccdeck__track');
+    var prev = deck.querySelector('.ccdeck__arrow--prev');
+    var next = deck.querySelector('.ccdeck__arrow--next');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var queued = false;
+
+    function stepPx() {
+      var card = track.querySelector('.ccdeck__card');
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+    }
+    function sync() {
+      queued = false;
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.setAttribute('aria-disabled', track.scrollLeft <= 2 ? 'true' : 'false');
+      next.setAttribute('aria-disabled', track.scrollLeft >= max ? 'true' : 'false');
+    }
+    function soon() { if (!queued) { queued = true; requestAnimationFrame(sync); } }
+    function go(dir, btn) {
+      if (btn.getAttribute('aria-disabled') === 'true') return;
+      track.scrollBy({ left: dir * stepPx(), behavior: calm.matches ? 'auto' : 'smooth' });
+    }
+
+    prev.addEventListener('click', function () { go(-1, prev); });
+    next.addEventListener('click', function () { go(1, next); });
+    track.addEventListener('scroll', soon, { passive: true });
+    window.addEventListener('resize', soon);
+    window.addEventListener('load', sync);
+    sync();
+  })();
+
   /* ------------------------------------------------------------------ *
    * 4. Showreel rail : swipeable on phones, drifting left on its own.
    *
